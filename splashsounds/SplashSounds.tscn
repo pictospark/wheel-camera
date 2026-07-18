@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://f33e4k5woxov"]
+
+[ext_resource type="Script" uid="uid://biqiuc08ilbyg" path="res://splashsounds/splash_sounds.gd" id="1_lhciq"]
+[ext_resource type="AudioStream" uid="uid://51mbeesvbfyr" path="res://splashsounds/1.mp3" id="1_psuo6"]
+[ext_resource type="AudioStream" uid="uid://mqv6egeva6g8" path="res://splashsounds/2.mp3" id="2_lhciq"]
+[ext_resource type="AudioStream" uid="uid://bjyq88766e5a7" path="res://splashsounds/3.mp3" id="3_53d4k"]
+[ext_resource type="AudioStream" uid="uid://cnunipcmi3i2h" path="res://splashsounds/4.mp3" id="4_afoly"]
+
+[node name="SplashSounds" type="Node" unique_id=1178176223]
+script = ExtResource("1_lhciq")
+
+[node name="1" type="AudioStreamPlayer" parent="." unique_id=1933382486]
+stream = ExtResource("1_psuo6")
+
+[node name="2" type="AudioStreamPlayer" parent="." unique_id=1002622099]
+stream = ExtResource("2_lhciq")
+
+[node name="3" type="AudioStreamPlayer" parent="." unique_id=276217149]
+stream = ExtResource("3_53d4k")
+
+[node name="4" type="AudioStreamPlayer" parent="." unique_id=358464900]
+stream = ExtResource("4_afoly")

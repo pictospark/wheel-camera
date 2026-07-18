@@ -1,0 +1,463 @@
+[gd_scene format=3 uid="uid://xihsjrsv4tjq"]
+
+[ext_resource type="Script" uid="uid://coqtd2jhw4102" path="res://camera_wheel_combo_thing.gd" id="1_bveee"]
+[ext_resource type="Texture2D" uid="uid://ot0sydk3miie" path="res://assets/wheel/circle.png" id="1_wfxf2"]
+[ext_resource type="Shader" uid="uid://bo3ehah8ytw28" path="res://filters.gdshader" id="2_fl47u"]
+[ext_resource type="Texture2D" uid="uid://cvsfm18tuqwxy" path="res://assets/gorilladog.png" id="2_loqr7"]
+[ext_resource type="Texture2D" uid="uid://dxrujvn6xfmlc" path="res://assets/wheel/lens.png" id="3_fl47u"]
+[ext_resource type="Shader" uid="uid://cl7uakvhet3wb" path="res://focus.gdshader" id="4_8h20v"]
+[ext_resource type="Texture2D" uid="uid://dwnqcc58uq1xn" path="res://assets/wheel/slice1.png" id="4_qje7k"]
+[ext_resource type="Texture2D" uid="uid://cfmnnc6jh5bj" path="res://assets/wheel/slice2.png" id="5_bveee"]
+[ext_resource type="Texture2D" uid="uid://bp0jb47h12ylo" path="res://assets/wheel/slice3.png" id="6_o476e"]
+[ext_resource type="Texture2D" uid="uid://6ajpvgwvmgbf" path="res://assets/wheel/slice4.png" id="7_loqr7"]
+[ext_resource type="Texture2D" uid="uid://dqwvnguj81k6x" path="res://assets/wheel/selector.png" id="8_o476e"]
+[ext_resource type="AudioStream" uid="uid://c1au28op6eind" path="res://camsounds/beep.mp3" id="11_4aebn"]
+[ext_resource type="AudioStream" uid="uid://d3jxdpp6i4gyv" path="res://camsounds/focus.mp3" id="12_7agcd"]
+[ext_resource type="AudioStream" uid="uid://bpgiwplxtvjcf" path="res://camsounds/shutter.mp3" id="13_dr6ur"]
+[ext_resource type="Shader" uid="uid://dni3w3pjrw7ge" path="res://chud_blur.gdshader" id="14_8h20v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26muv"]
+shader = ExtResource("2_fl47u")
+shader_parameter/contrast = 1.0
+shader_parameter/brightness = 1.0
+shader_parameter/saturation = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6tmbq"]
+shader = ExtResource("4_8h20v")
+shader_parameter/focus = 0.0
+
+[sub_resource type="Animation" id="Animation_8h20v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("circle/spinnyspin:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("circle/selector:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("circle/circle2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("circle/covers:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dr6ur"]
+resource_name = "fadein"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.34151018, 0.34151018),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dw62r"]
+resource_name = "fadeout"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.27739242, 0.27739242),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a6u06"]
+resource_name = "flash"
+length = 0.5
+
+[sub_resource type="Animation" id="Animation_6tmbq"]
+resource_name = "wheelfade"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("circle/spinnyspin:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("circle/covers:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("circle/selector:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("circle/circle2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8h20v"]
+_data = {
+&"RESET": SubResource("Animation_8h20v"),
+&"fadein": SubResource("Animation_dr6ur"),
+&"fadeout": SubResource("Animation_dw62r"),
+&"flash": SubResource("Animation_a6u06"),
+&"wheelfade": SubResource("Animation_6tmbq")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dw62r"]
+shader = ExtResource("14_8h20v")
+
+[node name="camerawheel" type="Control" unique_id=1345160340]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+script = ExtResource("1_bveee")
+
+[node name="Gorilladog" type="Sprite2D" parent="." unique_id=432707302]
+visible = false
+position = Vector2(319, 335)
+texture = ExtResource("2_loqr7")
+
+[node name="circle" type="Sprite2D" parent="." unique_id=66903405]
+clip_children = 1
+position = Vector2(325, 325)
+texture = ExtResource("1_wfxf2")
+
+[node name="mainfilters" type="ColorRect" parent="circle" unique_id=1775865888]
+material = SubResource("ShaderMaterial_26muv")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -328.5
+offset_top = -328.5
+offset_right = 7.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="focus" type="ColorRect" parent="circle" unique_id=2118791442]
+material = SubResource("ShaderMaterial_6tmbq")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -328.5
+offset_top = -328.5
+offset_right = 7.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="spinnyspin" type="Control" parent="circle" unique_id=515911549]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Slice1" type="Sprite2D" parent="circle/spinnyspin" unique_id=1959499733]
+modulate = Color(1, 1, 1, 0.48235294)
+texture_filter = 1
+texture = ExtResource("4_qje7k")
+
+[node name="Slice2" type="Sprite2D" parent="circle/spinnyspin" unique_id=1186609598]
+modulate = Color(1, 1, 1, 0.48235294)
+texture_filter = 1
+texture = ExtResource("5_bveee")
+
+[node name="Slice3" type="Sprite2D" parent="circle/spinnyspin" unique_id=1297440880]
+modulate = Color(1, 1, 1, 0.48235294)
+texture_filter = 1
+texture = ExtResource("6_o476e")
+
+[node name="Slice4" type="Sprite2D" parent="circle/spinnyspin" unique_id=1128641653]
+modulate = Color(1, 1, 1, 0.48235294)
+texture_filter = 1
+texture = ExtResource("7_loqr7")
+
+[node name="covers" type="Control" parent="circle" unique_id=1866939459]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="cover1" type="Sprite2D" parent="circle/covers" unique_id=353687883]
+visible = false
+modulate = Color(0.12298488, 0.12298488, 0.12298488, 0.24313726)
+texture_filter = 1
+texture = ExtResource("7_loqr7")
+
+[node name="cover2" type="Sprite2D" parent="circle/covers" unique_id=202927832]
+visible = false
+modulate = Color(0.12298488, 0.12298488, 0.12298488, 0.24313726)
+texture_filter = 1
+rotation = 1.5707964
+texture = ExtResource("7_loqr7")
+
+[node name="cover3" type="Sprite2D" parent="circle/covers" unique_id=678628598]
+visible = false
+modulate = Color(0.12298488, 0.12298488, 0.12298488, 0.24313726)
+texture_filter = 1
+rotation = -3.1415925
+texture = ExtResource("7_loqr7")
+
+[node name="cover4" type="Sprite2D" parent="circle/covers" unique_id=810790745]
+visible = false
+modulate = Color(0.12298488, 0.12298488, 0.12298488, 0.24313726)
+texture_filter = 1
+rotation = -1.5707964
+texture = ExtResource("7_loqr7")
+
+[node name="selector" type="Sprite2D" parent="circle" unique_id=1530796677]
+texture_filter = 1
+texture = ExtResource("8_o476e")
+
+[node name="circle2" type="Sprite2D" parent="circle" unique_id=332444169]
+visible = false
+texture = ExtResource("1_wfxf2")
+
+[node name="Lens" type="Sprite2D" parent="." unique_id=562032084]
+texture_filter = 1
+position = Vector2(325, 325)
+texture = ExtResource("3_fl47u")
+
+[node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1356673731]
+stream = ExtResource("11_4aebn")
+
+[node name="Focus" type="AudioStreamPlayer" parent="." unique_id=2146924882]
+stream = ExtResource("12_7agcd")
+
+[node name="Shutter" type="AudioStreamPlayer" parent="." unique_id=252364193]
+stream = ExtResource("13_dr6ur")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=272425487]
+libraries/ = SubResource("AnimationLibrary_8h20v")
+
+[node name="overlay" type="Control" parent="." unique_id=946050114]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="overlay" unique_id=1634671107]
+modulate = Color(1, 1, 1, 0.32941177)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="overlay/bg" unique_id=2139379180]
+material = SubResource("ShaderMaterial_dw62r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="photobg" type="ColorRect" parent="overlay" unique_id=58149391]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -191.00002
+offset_top = -230.0
+offset_right = 123.0
+offset_bottom = 173.24213
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.18292937
+
+[node name="photoOutput" type="TextureRect" parent="overlay/photobg" unique_id=1094238743]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.36761
+offset_top = -163.62054
+offset_right = 138.36761
+offset_bottom = 126.16791
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="BirdName" type="Label" parent="overlay" unique_id=108438430]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.0
+offset_top = -150.0
+offset_right = 202.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Nothing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BirdTagline" type="Label" parent="overlay" unique_id=558332234]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.0
+offset_top = -105.0
+offset_right = 202.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 29
+text = "Experience comes with time."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Label" parent="overlay" unique_id=940362767]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -40.0
+offset_right = 90.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press Enter to continue"
+
+[node name="fullfilters" type="Control" parent="." unique_id=178144802]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="mainfilters2" type="ColorRect" parent="fullfilters" unique_id=105064676]
+material = SubResource("ShaderMaterial_26muv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="focus2" type="ColorRect" parent="fullfilters" unique_id=48465438]
+material = SubResource("ShaderMaterial_6tmbq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4

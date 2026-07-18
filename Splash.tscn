@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bx55ifaxex11i"]
+
+[ext_resource type="Texture2D" uid="uid://1r0xv7ks017n" path="res://assets/splash.png" id="1_0vf8b"]
+[ext_resource type="Script" uid="uid://d1ttpjtabjydi" path="res://splash.gd" id="1_yapei"]
+[ext_resource type="PackedScene" uid="uid://f33e4k5woxov" path="res://splashsounds/SplashSounds.tscn" id="3_4owvw"]
+
+[sub_resource type="Animation" id="Animation_yapei"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("us:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jhh3e"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4owvw"]
+resource_name = "fadein"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("us:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jhh3e"]
+_data = {
+&"RESET": SubResource("Animation_yapei"),
+&"die": SubResource("Animation_jhh3e"),
+&"fadein": SubResource("Animation_4owvw")
+}
+
+[node name="Control" type="Control" unique_id=247103461]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yapei")
+
+[node name="blac" type="ColorRect" parent="." unique_id=1514464802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="us" type="TextureRect" parent="." unique_id=970185619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0vf8b")
+
+[node name="SplashSounds" parent="." unique_id=1178176223 instance=ExtResource("3_4owvw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2136085462]
+libraries/ = SubResource("AnimationLibrary_jhh3e")

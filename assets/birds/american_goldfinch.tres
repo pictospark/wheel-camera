@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dp0oj4uqhno6q"]
+
+[ext_resource type="Texture2D" uid="uid://c1iv8uwifpb7b" path="res://assets/birds/american_goldfinch.png" id="1_ymg4f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crnqq"]
+atlas = ExtResource("1_ymg4f")
+region = Rect2(0, 118, 118, 118)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ljjq"]
+atlas = ExtResource("1_ymg4f")
+region = Rect2(118, 118, 118, 118)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j88tq"]
+atlas = ExtResource("1_ymg4f")
+region = Rect2(0, 0, 118, 118)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cchwj"]
+atlas = ExtResource("1_ymg4f")
+region = Rect2(118, 0, 118, 118)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crnqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ljjq")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j88tq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cchwj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}]
