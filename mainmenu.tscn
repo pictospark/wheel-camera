@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://gjwcn1h7ca76"]
 
 [ext_resource type="Script" uid="uid://ba7te7ttuijiq" path="res://mainmenu.gd" id="1_cmhrf"]
+[ext_resource type="Shader" uid="uid://dni3w3pjrw7ge" path="res://chud_blur.gdshader" id="2_3pujl"]
 [ext_resource type="FontFile" uid="uid://cb8xgb5ajaovi" path="res://Nintendo-DS-BIOS.ttf" id="2_d2nv2"]
 [ext_resource type="Texture2D" uid="uid://b8liltbiw00pa" path="res://assets/logo.png" id="3_wgsso"]
+[ext_resource type="Texture2D" uid="uid://bggehnq0hpj0n" path="res://assets/controls.png" id="4_igs2m"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d2nv2"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wgsso"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_igs2m"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dw62r"]
+shader = ExtResource("2_3pujl")
 
 [sub_resource type="Animation" id="Animation_wgsso"]
 length = 0.001
@@ -46,6 +45,12 @@ _data = {
 &"lefade": SubResource("Animation_igs2m")
 }
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d2nv2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wgsso"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_igs2m"]
+
 [node name="mainmenu" type="Control" unique_id=287104852]
 layout_mode = 3
 anchors_preset = 15
@@ -55,19 +60,91 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cmhrf")
 
-[node name="Button" type="Button" parent="." unique_id=844192584]
+[node name="pause" type="ColorRect" parent="." unique_id=1437223858]
+modulate = Color(1, 1, 1, 0.32941177)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="pause" unique_id=1263762698]
+material = SubResource("ShaderMaterial_dw62r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="main" type="Control" parent="." unique_id=852880281]
+anchors_preset = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+
+[node name="toddlersoap" type="LinkButton" parent="main" unique_id=1075416390]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 571.0
+offset_right = 280.0
+offset_bottom = 631.0
+grow_vertical = 0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_d2nv2")
+theme_override_font_sizes/font_size = 41
+text = "Music by Toddlersoap"
+underline = 2
+uri = "https://www.youtube.com/watch?v=Z1j7QlrSDlo"
+
+[node name="picto" type="LinkButton" parent="main" unique_id=977191094]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 536.0
+offset_right = 326.0
+offset_bottom = 596.0
+grow_vertical = 0
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_d2nv2")
+theme_override_font_sizes/font_size = 41
+text = "Developed by Pictospark"
+underline = 2
+uri = "https://pictospark.neocities.org"
+
+[node name="Logo" type="Sprite2D" parent="main" unique_id=1881118518]
+position = Vector2(321, 194)
+texture = ExtResource("3_wgsso")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="main" unique_id=1997153084]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_3pujl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main" unique_id=1191272747]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -121.0
-offset_top = 139.0
-offset_right = 121.0
-offset_bottom = 199.0
+offset_left = -19.0
+offset_top = 310.0
+offset_right = 630.0
+offset_bottom = 590.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
+
+[node name="start" type="Button" parent="main/VBoxContainer" unique_id=844192584]
+layout_mode = 2
 theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("2_d2nv2")
 theme_override_font_sizes/font_size = 41
@@ -76,50 +153,77 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_wgsso")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_igs2m")
 text = "Start"
 
-[node name="toddlersoap" type="Button" parent="." unique_id=969589055]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = -60.0
-offset_right = 280.0
-grow_vertical = 0
+[node name="options" type="Button" parent="main/VBoxContainer" unique_id=1032792293]
+layout_mode = 2
 theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("2_d2nv2")
 theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_d2nv2")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wgsso")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_igs2m")
-text = "Music by Toddlersoap"
-alignment = 0
+text = "Options"
 
-[node name="picto" type="Button" parent="." unique_id=14064932]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = -95.0
-offset_right = 321.0
-offset_bottom = -35.0
-grow_vertical = 0
+[node name="options2" type="Button" parent="main/VBoxContainer" unique_id=519742121]
+layout_mode = 2
 theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("2_d2nv2")
 theme_override_font_sizes/font_size = 41
 theme_override_styles/normal = SubResource("StyleBoxEmpty_d2nv2")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wgsso")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_igs2m")
-text = "Developed by Pictospark"
-alignment = 0
+text = "Quit
+"
 
-[node name="Logo" type="Sprite2D" parent="." unique_id=1881118518]
-position = Vector2(321, 193)
-texture = ExtResource("3_wgsso")
+[node name="options" type="Control" parent="." unique_id=21706687]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1997153084]
-libraries/ = SubResource("AnimationLibrary_3pujl")
+[node name="VBoxContainer" type="VBoxContainer" parent="options" unique_id=1940046179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="toddlersoap" to="." method="_on_toddlersoap_pressed"]
-[connection signal="pressed" from="picto" to="." method="_on_picto_pressed"]
+[node name="visuals" type="Label" parent="options/VBoxContainer" unique_id=1768219189]
+layout_mode = 2
+text = "Visuals"
+horizontal_alignment = 1
+
+[node name="visButton" type="Button" parent="options/VBoxContainer" unique_id=788289061]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "jrafixALALALALALALALALA"
+
+[node name="sensitivity" type="Label" parent="options/VBoxContainer" unique_id=156283012]
+layout_mode = 2
+text = "Look Sensitivity"
+horizontal_alignment = 1
+
+[node name="sensitivitySlider" type="HSlider" parent="options/VBoxContainer" unique_id=546198932]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="options/VBoxContainer" unique_id=364459375]
+layout_mode = 2
+texture = ExtResource("4_igs2m")
+stretch_mode = 3
+
+[node name="takemebackbro" type="Button" parent="options/VBoxContainer" unique_id=1870848566]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Return"
+
+[connection signal="pressed" from="main/VBoxContainer/start" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="main/VBoxContainer/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="main/VBoxContainer/options2" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="options/VBoxContainer/takemebackbro" to="." method="_on_takemebackbro_pressed"]

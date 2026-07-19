@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://d3jxdpp6i4gyv" path="res://camsounds/focus.mp3" id="12_7agcd"]
 [ext_resource type="AudioStream" uid="uid://bpgiwplxtvjcf" path="res://camsounds/shutter.mp3" id="13_dr6ur"]
 [ext_resource type="Shader" uid="uid://dni3w3pjrw7ge" path="res://chud_blur.gdshader" id="14_8h20v"]
+[ext_resource type="FontFile" uid="uid://cb8xgb5ajaovi" path="res://Nintendo-DS-BIOS.ttf" id="16_6tmbq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_26muv"]
 shader = ExtResource("2_fl47u")
@@ -396,6 +397,7 @@ offset_right = 202.0
 offset_bottom = -69.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/font = ExtResource("16_6tmbq")
 theme_override_font_sizes/font_size = 48
 text = "Nothing!"
 horizontal_alignment = 1
@@ -414,7 +416,8 @@ offset_right = 202.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_font_sizes/font_size = 29
+theme_override_fonts/font = ExtResource("16_6tmbq")
+theme_override_font_sizes/font_size = 35
 text = "Experience comes with time."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -426,12 +429,17 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -90.0
-offset_top = -40.0
-offset_right = 90.0
+offset_left = -109.0
+offset_top = -48.0
+offset_right = 110.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "Press Enter to continue"
+theme_override_fonts/font = ExtResource("16_6tmbq")
+theme_override_font_sizes/font_size = 30
+text = "Press Space to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="fullfilters" type="Control" parent="." unique_id=178144802]
 visible = false
